@@ -32,7 +32,7 @@
   "peerDependencies": {
     "@hotwired/stimulus": "^3.2.2",
     "@hotwired/turbo": "^8.0.20",
-    "idiomorph": "^0.7.4"
+    "idiomorph": "^0.7.4 || ^0.8.0"
   },
   "peerDependenciesMeta": {
     "@hotwired/stimulus": {
@@ -49,7 +49,7 @@
     "@hotwired/stimulus": "^3.2.2",
     "@hotwired/turbo": "^8.0.20",
     "@types/node": "^25.0.3",
-    "idiomorph": "^0.7.4",
+    "idiomorph": "^0.8.0",
     "prettier": "^3.7.4",
     "typescript": "^5.9.3"
   }

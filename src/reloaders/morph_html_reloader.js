@@ -33,7 +33,7 @@ export class MorphHtmlReloader {
    * @param {HTMLElement} newBody
    */
   #updateBody(newBody) {
-    window.Idiomorph.morph(document.body, newBody, {
+    window.Idiomorph?.morph(document.body, newBody, {
       // Keep what the developer is typing in the focused field.
       ignoreActiveValue: true,
       callbacks: {
@@ -41,7 +41,7 @@ export class MorphHtmlReloader {
           /**
            *
            * @param {Element} oldNode
-           * @param {Element} _
+           * @param {Node} _
            */
           function (oldNode, _) {
             if (typeof oldNode.hasAttribute !== "function") return true;
