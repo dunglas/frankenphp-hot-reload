@@ -42,26 +42,46 @@ export class MorphHtmlReloader {
       (style) => !style.closest("noscript"),
     );
 
-    Array.from(document.head.querySelectorAll("style"))
-      .filter((style) => renderedStyles.has(style))
-      .forEach((currentStyle, index) => {
-        const newStyle = newStyles[index];
+    const currentStyles = Array.from(
+      document.head.querySelectorAll("style"),
+    ).filter((style) => renderedStyles.has(style));
 
-        if (
-          !newStyle ||
-          currentStyle.hasAttribute("data-frankenphp-hot-reload-preserve")
-        ) {
-          return;
-        }
+    currentStyles.forEach((currentStyle, index) => {
+      const newStyle = newStyles[index];
 
-        window.Idiomorph.morph(currentStyle, newStyle, {
-          callbacks: {
-            // The page's CSP only allows the nonce of the initial response.
-            beforeAttributeUpdated: (/** @type {string} */ name) =>
-              name !== "nonce",
-          },
-        });
+      if (currentStyle.hasAttribute("data-frankenphp-hot-reload-preserve")) {
+        return;
+      }
+
+      if (!newStyle) {
+        currentStyle.remove();
+        return;
+      }
+
+      window.Idiomorph.morph(currentStyle, newStyle, {
+        callbacks: {
+          // The page's CSP only allows the nonce of the initial response.
+          beforeAttributeUpdated: (/** @type {string} */ name) =>
+            name !== "nonce",
+        },
       });
+    });
+
+    const nonce = /** @type {HTMLElement | null} */ (
+      document.querySelector("[nonce]")
+    )?.nonce;
+    let previousStyle = currentStyles[currentStyles.length - 1];
+
+    newStyles.slice(currentStyles.length).forEach((newStyle) => {
+      const style = document.importNode(newStyle, true);
+      if (nonce) style.setAttribute("nonce", nonce);
+
+      if (previousStyle) previousStyle.after(style);
+      else document.head.append(style);
+
+      renderedStyles.add(style);
+      previousStyle = style;
+    });
   }
 
   /**
