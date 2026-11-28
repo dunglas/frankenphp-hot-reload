@@ -37,7 +37,10 @@ export class MorphHtmlReloader {
    * @param {HTMLHeadElement} newHead
    */
   #updateHeadStyles(newHead) {
-    const newStyles = newHead.querySelectorAll("style");
+    // DOMParser disables scripting, so it parses <noscript> content that the page keeps as text.
+    const newStyles = Array.from(newHead.querySelectorAll("style")).filter(
+      (style) => !style.closest("noscript"),
+    );
 
     Array.from(document.head.querySelectorAll("style"))
       .filter((style) => renderedStyles.has(style))
